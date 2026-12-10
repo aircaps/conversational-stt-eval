@@ -13,8 +13,9 @@ for f in Path(sys.argv[1]).glob("*.jsonl"):
     for g, rs in groups.items():
         if not rs: continue
         lat = [r["latency"] for r in rs]; rtf = [r["latency"] / r["seconds"] for r in rs]
-        d[g] = {"n": len(rs), "audio_s_mean": round(st.mean(r["seconds"] for r in rs), 1),
-                "p50": round(q(lat, .5), 2), "p90": round(q(lat, .9), 2), "max": round(max(lat), 2),
-                "rtf_median": round(q(rtf, .5), 4), "rtf_total": round(sum(lat) / sum(r["seconds"] for r in rs), 4)}
+        # Kept at 6 decimals so the report rounds once, from close to the exact value.
+        d[g] = {"n": len(rs), "audio_s_mean": round(st.mean(r["seconds"] for r in rs), 6),
+                "p50": round(q(lat, .5), 6), "p90": round(q(lat, .9), 6), "max": round(max(lat), 6),
+                "rtf_median": round(q(rtf, .5), 6), "rtf_total": round(sum(lat) / sum(r["seconds"] for r in rs), 6)}
     out[f.stem] = d
 print(json.dumps(out, indent=1))

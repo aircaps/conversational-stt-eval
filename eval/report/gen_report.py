@@ -24,7 +24,7 @@ SETS = [
      [25.83, 32.25, 37.81], ""),
     ("French ↔ English", "CS-FLEURS fra-eng", "307 clips · 0.8 h", "WER", [13.88, 19.02, 17.92],
      ""),
-    ("Spanish ↔ English", "CS-FLEURS spa-eng", "320 clips · 1.1 h", "WER", [6.73, 8.12, 10.08],
+    ("Spanish ↔ English", "CS-FLEURS spa-eng", "320 clips · 1.0 h", "WER", [6.73, 8.12, 10.08],
      ""),
 ]
 FILLERS = [("AirCaps A5S Async", 91.2, 78.6), ("Speechmatics Enhanced", 71.3, 89.4),
@@ -183,7 +183,7 @@ English, multi-speaker conversations and filler words. Same audio for every syst
 <p class="note">Code-switched sets: AirCaps was sent the recording's main language (<code>zh</code>, <code>es</code> or
 <code>fr</code>); Speechmatics its bilingual Mandarin–English or Spanish–English pack, or French; Parakeet v3 detects the
 language itself. Sent <code>en</code> instead, AirCaps scores 11.2 (ASCEND), 25.9 (Miami), 14.4 and 8.8 (CS-FLEURS fr, es):
-still ahead of Speechmatics, so a wrong language setting does not break a mixed recording.</p>
+still ahead of Speechmatics on ASCEND, Miami and CS-FLEURS fr, but behind on CS-FLEURS es: AirCaps 8.8 sent <code>en</code> against Speechmatics 8.1 (AirCaps 6.7 sent <code>es</code>).</p>
 {foot(1)}
 </section>
 
@@ -205,7 +205,7 @@ not produce and the Miami transcripts do not carry. On single-speaker clips cpWE
 <tr><td><b>ASCEND</b><br><span class="muted">1,315 clips · 0.9 h</span></td><td>Students in Hong Kong chatting, moving between Mandarin and English, often inside one sentence.</td><td>A recording that starts in Mandarin and switches to English (or back), the case where a single locked language fails.</td></tr>
 <tr><td><b>Bangor Miami</b><br><span class="muted">11 recordings · 5.6 h</span></td><td>Full-length conversations between bilingual friends and family in Miami, recorded at home, moving freely between Spanish and English.</td><td>Long, messy, real-life Spanish–English conversations sent as whole files, with background noise and casual speech.</td></tr>
 <tr><td><b>CS-FLEURS fra-eng</b><br><span class="muted">307 clips · 0.8 h</span></td><td>People reading out sentences that mix French and English.</td><td>Switching between French and English on clean audio, so language handling is measured on its own.</td></tr>
-<tr><td><b>CS-FLEURS spa-eng</b><br><span class="muted">320 clips · 1.1 h</span></td><td>The same, for sentences that mix Spanish and English.</td><td>Switching between Spanish and English on clean audio.</td></tr>
+<tr><td><b>CS-FLEURS spa-eng</b><br><span class="muted">320 clips · 1.0 h</span></td><td>The same, for sentences that mix Spanish and English.</td><td>Switching between Spanish and English on clean audio.</td></tr>
 </table>
 <p class="muted">Sources and licences: DAI-ASR; Voice Arena Monsoon (its private split is one of the Open ASR Leaderboard's conversational test
 sets); EdAcc (University of Edinburgh, CC BY-SA 4.0, full test split); ASCEND (HKUST); Bangor Miami (TalkBank, GPL-3; 11 of the 12 recordings in the public mirror); CS-FLEURS (CC BY-NC 4.0, used for evaluation only).</p>

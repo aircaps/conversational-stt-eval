@@ -27,7 +27,7 @@ Error rate in %, lower is better. All systems run on 9 December 2026 on the same
 | ASCEND (1,315 clips, 0.9 h) | Mandarin ↔ English | MER | **10.47** | 16.73 | 86.67 (no Mandarin) |
 | Bangor Miami (11 recordings, 5.6 h) | Spanish ↔ English, whole conversations | tcORC-WER | **25.83** | 32.25 | 37.81 |
 | CS-FLEURS fra-eng (307 clips, 0.8 h) | French ↔ English, read | WER | **13.88** | 19.02 | 17.92 |
-| CS-FLEURS spa-eng (320 clips, 1.1 h) | Spanish ↔ English, read | WER | **6.73** | 8.12 | 10.08 |
+| CS-FLEURS spa-eng (320 clips, 1.0 h) | Spanish ↔ English, read | WER | **6.73** | 8.12 | 10.08 |
 
 Speaker labels: on the single-speaker clip sets (Monsoon, EdAcc, ASCEND, CS-FLEURS) AirCaps was sent
 `speaker_labels=false` (provider `aircaps_nolabels`), which returns one speaker wherever speech is heard. On the
@@ -37,7 +37,9 @@ with labels on AirCaps also transcribes the other person's backchannels ("yeah",
 single-speaker references leave out. Speechmatics keeps its diarization setting on every set; Parakeet has none.
 
 Language settings on the code-switched sets:
-- **AirCaps** was sent the main language: `zh`, `es` or `fr`. Sent `en` instead, it scores 11.23, 25.92, 14.35 and 8.79.
+- **AirCaps** was sent the main language: `zh`, `es` or `fr`. Sent `en` instead, it scores 11.23, 25.92, 14.35 and 8.79: still ahead of Speechmatics on ASCEND, Miami and
+  CS-FLEURS fr, but behind on CS-FLEURS es: AirCaps 8.79 sent `en`
+  against Speechmatics 8.12 (AirCaps 6.73 sent `es`).
 - **Speechmatics** got its bilingual pack where it has one (`cmn_en`; `es` with `domain: bilingual-en`), else `fr`.
 - **Parakeet v3** detects the language itself.
 
@@ -89,7 +91,7 @@ to having the whole transcript. RTF = total processing time ÷ total audio durat
 |---|---|---|---|---|---|---|
 | 60 clips of 4–20 s (Monsoon) | 1.3 s | 2.8 s | 4.0 s | 4.3 s | 0.181 | 0.288 |
 | 12 conversations, ~3 min (DAI) | 3.6 s | 14.5 s | 52.8 s | 27.6 s | 0.108 | 0.089 |
-| 6 conversations, ~31 min (Miami) | 35.9 s | 85.6 s | 51.7 s | 109.9 s | 0.020 | 0.044 |
+| 6 conversations, ~31 min (Miami) | 35.9 s | 85.6 s | 51.7 s | 109.9 s | 0.020 | 0.045 |
 
 Notes:
 - **Miami:** one recording, `sastre8`, is left out because the mirror's transcript drifts from its audio. With it,
@@ -170,7 +172,8 @@ uv run python eval/score/wer.py monsoon_en_in aircaps_nolabels,speechmatics,para
 uv run python eval/score/fillers.py monsoon_en_in aircaps_nolabels
 uv run python eval/score/wer.py edacc aircaps_nolabels,speechmatics,parakeet_v3
 uv run python eval/score/edacc_accents.py aircaps_nolabels,speechmatics,parakeet_v3
-uv run python eval/score/mer.py ascend_test aircaps_nolabels,speechmatics,parakeet_v3
+uv run python eval/score/mer.py ascend_test_zh aircaps_nolabels                       # AirCaps sent zh: the 10.47 headline
+uv run python eval/score/mer.py ascend_test aircaps_nolabels,speechmatics,parakeet_v3  # AirCaps sent en (11.23), Speechmatics, Parakeet
 uv run python eval/score/wer.py csfleurs_fra aircaps_nolabels,speechmatics,parakeet_v3
 METRIC=orc uv run python eval/score/orc.py dai_en aircaps,speechmatics,parakeet_v3
 uv run python eval/score/cp.py dai_en aircaps,speechmatics
