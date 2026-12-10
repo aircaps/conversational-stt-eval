@@ -33,3 +33,11 @@ class AirCaps(Provider):
 
     def words(self, response):
         return [Word(w["speaker"], w["start"], w["end"], w["text"]) for w in response.get("words") or []]
+
+
+class AirCapsNoLabels(AirCaps):
+    """The same model with speaker_labels=false: one speaker wherever speech is heard. Used on single-speaker sets."""
+    name = "aircaps_nolabels"
+
+    def words(self, response):
+        return [Word(w.get("speaker") or "speaker", w["start"], w["end"], w["text"]) for w in response.get("words") or []]

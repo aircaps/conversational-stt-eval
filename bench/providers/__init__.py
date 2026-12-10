@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-from .aircaps import AirCaps
+from .aircaps import AirCaps, AirCapsNoLabels
 from .assemblyai import AssemblyAI
 from .base import Provider
 from .deepgram import Deepgram
@@ -19,7 +19,7 @@ from .parakeet import ParakeetV3
 from .speechmatics import Speechmatics
 from .xai import XAI
 
-ADAPTERS = {p.name: p for p in (AirCaps, ElevenLabs, AssemblyAI, Meta, Microsoft, XAI, Google, NVIDIA, Deepgram, Speechmatics, ParakeetV3)}
+ADAPTERS = {p.name: p for p in (AirCaps, AirCapsNoLabels, ElevenLabs, AssemblyAI, Meta, Microsoft, XAI, Google, NVIDIA, Deepgram, Speechmatics, ParakeetV3)}
 CONFIGS = Path(__file__).resolve().parents[2] / "configs"
 
 

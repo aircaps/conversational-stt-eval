@@ -16,18 +16,18 @@ SHORT = ["AirCaps", "Speechmatics", "Parakeet 0.6B v3"]
 SETS = [
     ("Multi-speaker meetings", "DAI English", "48 recordings · 2 h", "ORC-WER", [5.10, 13.76, 14.35], ""),
     ("Indian-accented English", "Monsoon en-IN", "2,102 clips · 5.6 h", "WER", [3.68, 4.69, V3["monsoon_wer"]], ""),
-    ("Accented conversational English", "EdAcc", "9,289 clips · 16.9 h", "WER", [18.50, 19.00, 17.34],
-     "Parakeet v3 is lowest here."),
-    ("Mandarin ↔ English", "ASCEND", "1,315 clips · 0.9 h", "MER", [11.05, 16.73, V3["ascend_mer"]],
+    ("Accented conversational English", "EdAcc", "9,289 clips · 16.9 h", "WER", [16.13, 19.00, 17.34],
+     ""),
+    ("Mandarin ↔ English", "ASCEND", "1,315 clips · 0.9 h", "MER", [10.47, 16.73, V3["ascend_mer"]],
      "Parakeet v3 does not support Mandarin."),
     ("Spanish ↔ English, whole conversations", "Bangor Miami", "11 recordings · 5.6 h", "tcORC-WER",
      [25.83, 32.25, 37.81], ""),
-    ("French ↔ English", "CS-FLEURS fra-eng", "307 clips · 0.8 h", "WER", [13.93, 19.02, 17.92],
+    ("French ↔ English", "CS-FLEURS fra-eng", "307 clips · 0.8 h", "WER", [13.88, 19.02, 17.92],
      ""),
     ("Spanish ↔ English", "CS-FLEURS spa-eng", "320 clips · 1.1 h", "WER", [6.73, 8.12, 10.08],
      ""),
 ]
-FILLERS = [("AirCaps A5S Async", 91.2, 78.9), ("Speechmatics Enhanced", 71.3, 89.4),
+FILLERS = [("AirCaps A5S Async", 91.2, 78.6), ("Speechmatics Enhanced", 71.3, 89.4),
            ("Parakeet TDT 0.6B v3", V3["fill_recall"], V3["fill_precision"])]
 
 
@@ -172,7 +172,7 @@ HTML = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 covering accented English, recordings that switch between Mandarin, Spanish or French and
 English, multi-speaker conversations and filler words. Same audio for every system, scored with the same open-source code.</p>
 <div class="stats">
-  <div class="stat"><b>6<small> of 7 sets</small></b><p>AirCaps has the lowest error rate on six sets and beats Speechmatics on all seven. On EdAcc, Parakeet v3 is lower.</p></div>
+  <div class="stat"><b>7<small> of 7 sets</small></b><p>AirCaps has the lowest error rate on all seven sets, against both Speechmatics and Parakeet v3.</p></div>
   <div class="stat"><b>{min(cs)}–{max(cs)}%</b><p>fewer errors than Speechmatics on Mandarin, Spanish and French code-switching.</p></div>
   <div class="stat"><b>{sa['p50']:.1f} s<small> vs {ss['p50']:.1f} s</small></b><p>median time to a finished transcript for a 4–20 s clip, AirCaps vs Speechmatics.</p></div>
 </div>
@@ -182,7 +182,7 @@ English, multi-speaker conversations and filler words. Same audio for every syst
 </div>
 <p class="note">Code-switched sets: AirCaps was sent the recording's main language (<code>zh</code>, <code>es</code> or
 <code>fr</code>); Speechmatics its bilingual Mandarin–English or Spanish–English pack, or French; Parakeet v3 detects the
-language itself. Sent <code>en</code> instead, AirCaps scores 11.8 (ASCEND), 25.9 (Miami), 14.2 and 8.9 (CS-FLEURS fr, es):
+language itself. Sent <code>en</code> instead, AirCaps scores 11.2 (ASCEND), 25.9 (Miami), 14.4 and 8.8 (CS-FLEURS fr, es):
 still ahead of Speechmatics, so a wrong language setting does not break a mixed recording.</p>
 {foot(1)}
 </section>
@@ -230,7 +230,7 @@ RTF = total processing time ÷ total audio duration (0.1 = ten times faster than
 <h2>Method</h2>
 <ul>
 <li><b>Whole files, one request each.</b> Clips and full conversations (up to 40 min) were sent as they are: nothing cut or stitched.</li>
-<li><b>Systems.</b> AirCaps A5S Async v1 (production API). Speechmatics batch API, Enhanced, speaker labels on. NVIDIA
+<li><b>Systems.</b> AirCaps A5S Async v1 (production API); speaker labels off on the single-speaker clip sets (Monsoon, EdAcc, ASCEND, CS-FLEURS), on for DAI and Miami. Speechmatics batch API, Enhanced, speaker labels on. NVIDIA
 Parakeet TDT 0.6B v3 (25 European languages), self-hosted with NVIDIA NeMo on one H100.
 All run 9 Dec 2026.</li>
 <li><b>Scoring.</b> Hugging Face Open ASR Leaderboard text normaliser. WER for single-speaker clips; MER for
@@ -260,9 +260,9 @@ Speechmatics drops almost 3 in 10.</p>
 <tr><th>Set</th><th class="num">Gap</th><th class="num">95% interval</th></tr>
 <tr><td>DAI English (cpWER)</td><td class="num">8.9</td><td class="num">8.0 – 10.1</td></tr>
 <tr><td>Monsoon en-IN</td><td class="num">1.0</td><td class="num">0.8 – 1.2</td></tr>
-<tr><td>EdAcc</td><td class="num">0.5</td><td class="num">0.3 – 0.7</td></tr>
-<tr><td>ASCEND (AirCaps sent <code>en</code>)</td><td class="num">4.9</td><td class="num">4.0 – 5.8</td></tr>
-<tr><td>CS-FLEURS fr-en</td><td class="num">5.1</td><td class="num">3.8 – 6.4</td></tr>
+<tr><td>EdAcc</td><td class="num">2.9</td><td class="num">2.7 – 3.1</td></tr>
+<tr><td>ASCEND (AirCaps sent <code>en</code>)</td><td class="num">5.5</td><td class="num">4.7 – 6.4</td></tr>
+<tr><td>CS-FLEURS fr-en</td><td class="num">5.2</td><td class="num">3.9 – 6.5</td></tr>
 <tr><td>CS-FLEURS es-en</td><td class="num">1.4</td><td class="num">0.7 – 2.1</td></tr>
 </table>
 <p class="muted">No interval includes zero.</p>

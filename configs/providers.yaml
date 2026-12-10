@@ -28,6 +28,15 @@ providers:
     concurrency: 5                  # "5 async jobs processing at once", more are queued (docs, limits)
     price_per_hour: 0.18            # console list price after the free hours, 2026-11-02
 
+  aircaps_nolabels:
+    label: AirCaps A5S Async v1, speaker labels off (single-speaker sets)
+    docs: https://docs.aircaps.com
+    model: a5s-async-v1
+    api_key_env: AIRCAPS_API_KEY
+    params:
+      speaker_labels: false     # one speaker wherever speech is heard
+    concurrency: 5
+
   elevenlabs:
     label: ElevenLabs Scribe v2
     docs: https://elevenlabs.io/docs/api-reference/speech-to-text/convert
