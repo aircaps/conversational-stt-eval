@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+._*
+.env
+data
+logs*/
+configs/local.yaml
+sources/
+parakeet_out/
+results/hyp/
+results/errors/
+results/strict/
+results/raw/*/dai_en/

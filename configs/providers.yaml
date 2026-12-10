@@ -1,0 +1,38 @@
+providers:
+  aircaps:
+    label: AirCaps A5S Async v1
+    docs: https://docs.aircaps.com
+    model: a5s-async-v1
+    api_key_env: AIRCAPS_API_KEY
+    params: {}                      # speaker labels are on by default; nothing else to set
+    concurrency: 5                  # "5 async jobs processing at once", more are queued (docs, limits)
+    price_per_hour: 0.18            # console list price after the free hours, 2026-11-02
+
+  aircaps_nolabels:
+    label: AirCaps A5S Async v1, speaker labels off (single-speaker sets)
+    docs: https://docs.aircaps.com
+    model: a5s-async-v1
+    api_key_env: AIRCAPS_API_KEY
+    params:
+      speaker_labels: false     # one speaker wherever speech is heard
+    concurrency: 5
+
+  speechmatics:
+    label: Speechmatics (enhanced)
+    docs: https://docs.speechmatics.com/api-ref/batch/create-a-new-job
+    model: enhanced                 # operating_point; Speechmatics' most accurate batch model
+    api_key_env: SPEECHMATICS_API_KEY
+    # Code-switched sets: Speechmatics' bilingual packs where it has one, else the set's main language
+    language_by_dataset:
+      ascend_test: cmn_en
+      miami: {language: es, domain: bilingual-en}
+      csfleurs_spa: {language: es, domain: bilingual-en}
+      csfleurs_fra: fr
+    params:
+      diarization: speaker
+    concurrency: 20
+
+  parakeet_v3:
+    label: NVIDIA Parakeet TDT 0.6B v3 (self-run, see eval/parakeet)
+    model: nvidia/parakeet-tdt-0.6b-v3
+    params: {}
