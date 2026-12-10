@@ -25,3 +25,7 @@ done
 # CS-FLEURS read test, French-English and Spanish-English
 hf download byan/cs-fleurs --repo-type dataset --include "read/test/metadata.jsonl" \
   --include "read/test/audio/fra/*" --include "read/test/audio/spa/*" --local-dir csfleurs
+
+# EdAcc (Edinburgh International Accents of English Corpus) test split, revision used: d9ae7bd
+hf download edinburghcstr/edacc --repo-type dataset --revision d9ae7bd344f0562b766ec93ee5ce8f2f9568ce66 \
+  --include "data/test-*" --local-dir edacc

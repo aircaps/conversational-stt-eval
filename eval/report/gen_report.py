@@ -16,16 +16,18 @@ SHORT = ["AirCaps", "Speechmatics", "Parakeet 0.6B v3"]
 SETS = [
     ("Multi-speaker meetings", "DAI English", "48 recordings · 2 h", "ORC-WER", [5.10, 13.76, 14.35], ""),
     ("Indian-accented English", "Monsoon en-IN", "2,102 clips · 5.6 h", "WER", [3.68, 4.69, V3["monsoon_wer"]], ""),
-    ("Mandarin ↔ English", "ASCEND", "1,315 clips · 0.9 h", "MER", [11.05, 16.73, V3["ascend_mer"]],
+    ("Accented conversational English", "EdAcc", "9,289 clips · 16.9 h", "WER", [16.13, 19.00, 17.34],
+     ""),
+    ("Mandarin ↔ English", "ASCEND", "1,315 clips · 0.9 h", "MER", [10.47, 16.73, V3["ascend_mer"]],
      "Parakeet v3 does not support Mandarin."),
     ("Spanish ↔ English, whole conversations", "Bangor Miami", "11 recordings · 5.6 h", "tcORC-WER",
      [25.83, 32.25, 37.81], ""),
-    ("French ↔ English", "CS-FLEURS fra-eng", "307 clips · 0.8 h", "WER", [13.93, 19.02, 17.92],
+    ("French ↔ English", "CS-FLEURS fra-eng", "307 clips · 0.8 h", "WER", [13.88, 19.02, 17.92],
      ""),
     ("Spanish ↔ English", "CS-FLEURS spa-eng", "320 clips · 1.1 h", "WER", [6.73, 8.12, 10.08],
      ""),
 ]
-FILLERS = [("AirCaps A5S Async", 91.2, 78.9), ("Speechmatics Enhanced", 71.3, 89.4),
+FILLERS = [("AirCaps A5S Async", 91.2, 78.6), ("Speechmatics Enhanced", 71.3, 89.4),
            ("Parakeet TDT 0.6B v3", V3["fill_recall"], V3["fill_precision"])]
 
 
@@ -83,7 +85,7 @@ def lat_rows():
     return "\n".join(out)
 
 
-cs = [rel(s[4]) for s in SETS[2:]]
+cs = [rel(s[4]) for s in SETS if s[1] in ("ASCEND", "Bangor Miami", "CS-FLEURS fra-eng", "CS-FLEURS spa-eng")]
 sa, ss = LAT["aircaps"]["short"], LAT["speechmatics"]["short"]
 
 CSS = """
@@ -105,24 +107,24 @@ body { font-family:var(--sans); color:var(--ink); font-size:9.4pt; line-height:1
 .brand em { color:var(--accent); }
 .eyebrow { font:500 7.4pt/1.3 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
 .eyebrow b { color:var(--accent); font-weight:500; }
-h1 { font:400 27pt/1.04 var(--display); letter-spacing:-.025em; margin:14px 0 8px; font-variation-settings:"opsz" 72; }
+h1 { font:400 24pt/1.04 var(--display); letter-spacing:-.025em; margin:10px 0 6px; font-variation-settings:"opsz" 72; }
 h1 em { font-style:italic; }
 .lede { font-size:10.4pt; color:var(--ink-2); max-width:6.2in; }
-.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin:12px 0 8px; border-top:1px solid var(--rule-2); }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin:8px 0 4px; border-top:1px solid var(--rule-2); }
 .stat { padding-top:10px; }
-.stat b { display:block; font:400 26pt/1 var(--display); letter-spacing:-.03em; color:var(--accent); }
+.stat b { display:block; font:400 22pt/1 var(--display); letter-spacing:-.03em; color:var(--accent); }
 .stat b small { font:500 9pt var(--sans); color:var(--muted); letter-spacing:0; }
 .stat p { font-size:8.6pt; color:var(--ink-2); margin-top:5px; }
 h2 { font:400 15pt/1.15 var(--display); letter-spacing:-.015em; margin:4px 0 8px; }
 h2 em { font-style:italic; color:var(--accent); }
 h3 { font:600 9.4pt/1.3 var(--sans); margin:10px 0 4px; }
-.grid { display:grid; grid-template-columns:1fr 1fr; gap:8px 22px; }
-.panel { border-top:1px solid var(--rule-2); padding-top:8px; break-inside:avoid; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:4px 22px; }
+.panel { border-top:1px solid var(--rule-2); padding-top:5px; break-inside:avoid; }
 .label { font:500 7.6pt/1.3 var(--sans); color:var(--muted); }
 .label.dot::before { content:""; display:inline-block; width:5px; height:5px; margin-right:7px; background:var(--accent); vertical-align:1px; }
 .ptitle { font:400 12pt/1.2 var(--display); letter-spacing:-.01em; margin-top:2px; }
 .metric { font:500 7.2pt var(--mono); color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin-top:2px; }
-.bars { display:grid; gap:4px; margin-top:7px; }
+.bars { display:grid; gap:2px; margin-top:4px; }
 .bar-row { display:grid; grid-template-columns:96px 1fr 30px; align-items:center; gap:8px; font-size:8.2pt; }
 .bar-name { color:var(--ink-2); white-space:nowrap; }
 .bar-track { height:7px; background:rgba(27,26,23,.06); display:block; }
@@ -130,9 +132,9 @@ h3 { font:600 9.4pt/1.3 var(--sans); margin:10px 0 4px; }
 .bar-row.us .bar-name, .bar-row.us .bar-val { color:var(--accent); font-weight:600; }
 .bar-row.us .bar-fill { background:var(--accent); }
 .bar-val { font-weight:500; text-align:right; color:var(--muted); font-variant-numeric:tabular-nums; }
-.pfoot { font-size:7.8pt; color:var(--muted); margin-top:5px; }
+.pfoot { font-size:7.6pt; color:var(--muted); margin-top:3px; }
 .pfoot b { color:var(--ink); font-weight:600; }
-.note { font-size:7.8pt; color:var(--muted); margin-top:8px; padding-top:6px; border-top:1px solid var(--rule); }
+.note { font-size:7.6pt; color:var(--muted); margin-top:6px; padding-top:5px; border-top:1px solid var(--rule); }
 code { font:400 7.6pt var(--mono); background:var(--paper-2); padding:0 3px; }
 table { width:100%; border-collapse:collapse; font-size:8.5pt; margin:2px 0 8px; }
 th { text-align:left; font:500 7pt var(--mono); text-transform:uppercase; letter-spacing:.05em; color:var(--muted); border-bottom:1px solid var(--rule-2); padding:4px 5px; vertical-align:bottom; }
@@ -166,11 +168,11 @@ HTML = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <section class="page"><div class="glow"></div>
 {top('<b>Evaluation</b> · December 2026')}
 <h1>Fewer errors on accented,<br><em>mixed-language conversation.</em></h1>
-<p class="lede">AirCaps A5S Async against Speechmatics and NVIDIA Parakeet on six public test sets
+<p class="lede">AirCaps A5S Async against Speechmatics and NVIDIA Parakeet on seven public test sets
 covering accented English, recordings that switch between Mandarin, Spanish or French and
 English, multi-speaker conversations and filler words. Same audio for every system, scored with the same open-source code.</p>
 <div class="stats">
-  <div class="stat"><b>6<small> of 6 sets</small></b><p>AirCaps has the lowest error rate on every set tested.</p></div>
+  <div class="stat"><b>7<small> of 7 sets</small></b><p>AirCaps has the lowest error rate on all seven sets, against both Speechmatics and Parakeet v3.</p></div>
   <div class="stat"><b>{min(cs)}–{max(cs)}%</b><p>fewer errors than Speechmatics on Mandarin, Spanish and French code-switching.</p></div>
   <div class="stat"><b>{sa['p50']:.1f} s<small> vs {ss['p50']:.1f} s</small></b><p>median time to a finished transcript for a 4–20 s clip, AirCaps vs Speechmatics.</p></div>
 </div>
@@ -180,7 +182,7 @@ English, multi-speaker conversations and filler words. Same audio for every syst
 </div>
 <p class="note">Code-switched sets: AirCaps was sent the recording's main language (<code>zh</code>, <code>es</code> or
 <code>fr</code>); Speechmatics its bilingual Mandarin–English or Spanish–English pack, or French; Parakeet v3 detects the
-language itself. Sent <code>en</code> instead, AirCaps scores 11.8 (ASCEND), 25.9 (Miami), 14.2 and 8.9 (CS-FLEURS fr, es):
+language itself. Sent <code>en</code> instead, AirCaps scores 11.2 (ASCEND), 25.9 (Miami), 14.4 and 8.8 (CS-FLEURS fr, es):
 still ahead of Speechmatics, so a wrong language setting does not break a mixed recording.</p>
 {foot(1)}
 </section>
@@ -199,13 +201,14 @@ not produce and the Miami transcripts do not carry. On single-speaker clips cpWE
 <tr><th>Test set</th><th>What it is</th><th>What it tests</th></tr>
 <tr><td><b>DAI English</b><br><span class="muted">48 recordings · 2 h</span></td><td>Recordings of two people talking freely to each other, often talking over one another.</td><td>Whether every word is caught when people interrupt and overlap, and whether each word goes to the right speaker.</td></tr>
 <tr><td><b>Monsoon en-IN</b><br><span class="muted">2,102 clips · 5.6 h</span></td><td>Short clips (1–15 s) of people in India speaking English naturally, as on a phone or video call.</td><td>Accented English, and whether the "uh"s and "um"s people really say are kept in the transcript.</td></tr>
+<tr><td><b>EdAcc</b><br><span class="muted">9,289 clips · 16.9 h</span></td><td>Pairs of people talking freely over video calls, with first and second language speakers of English from around the world (University of Edinburgh).</td><td>Conversational English across 24 accent groups, from Nigerian, Kenyan and Indian English to Vietnamese and Spanish speakers.</td></tr>
 <tr><td><b>ASCEND</b><br><span class="muted">1,315 clips · 0.9 h</span></td><td>Students in Hong Kong chatting, moving between Mandarin and English, often inside one sentence.</td><td>A recording that starts in Mandarin and switches to English (or back), the case where a single locked language fails.</td></tr>
 <tr><td><b>Bangor Miami</b><br><span class="muted">11 recordings · 5.6 h</span></td><td>Full-length conversations between bilingual friends and family in Miami, recorded at home, moving freely between Spanish and English.</td><td>Long, messy, real-life Spanish–English conversations sent as whole files, with background noise and casual speech.</td></tr>
 <tr><td><b>CS-FLEURS fra-eng</b><br><span class="muted">307 clips · 0.8 h</span></td><td>People reading out sentences that mix French and English.</td><td>Switching between French and English on clean audio, so language handling is measured on its own.</td></tr>
 <tr><td><b>CS-FLEURS spa-eng</b><br><span class="muted">320 clips · 1.1 h</span></td><td>The same, for sentences that mix Spanish and English.</td><td>Switching between Spanish and English on clean audio.</td></tr>
 </table>
 <p class="muted">Sources and licences: DAI-ASR; Voice Arena Monsoon (its private split is one of the Open ASR Leaderboard's conversational test
-sets); ASCEND (HKUST); Bangor Miami (TalkBank, GPL-3; 11 of the 12 recordings in the public mirror); CS-FLEURS (CC BY-NC 4.0, used for evaluation only).</p>
+sets); EdAcc (University of Edinburgh, CC BY-SA 4.0, full test split); ASCEND (HKUST); Bangor Miami (TalkBank, GPL-3; 11 of the 12 recordings in the public mirror); CS-FLEURS (CC BY-NC 4.0, used for evaluation only).</p>
 
 {foot(2)}
 </section>
@@ -227,14 +230,14 @@ RTF = total processing time ÷ total audio duration (0.1 = ten times faster than
 <h2>Method</h2>
 <ul>
 <li><b>Whole files, one request each.</b> Clips and full conversations (up to 40 min) were sent as they are: nothing cut or stitched.</li>
-<li><b>Systems.</b> AirCaps A5S Async v1 (production API). Speechmatics batch API, Enhanced, speaker labels on. NVIDIA
+<li><b>Systems.</b> AirCaps A5S Async v1 (production API); speaker labels off on the single-speaker clip sets (Monsoon, EdAcc, ASCEND, CS-FLEURS), on for DAI and Miami. Speechmatics batch API, Enhanced, speaker labels on. NVIDIA
 Parakeet TDT 0.6B v3 (25 European languages), self-hosted with NVIDIA NeMo on one H100.
 All run 9 Dec 2026.</li>
 <li><b>Scoring.</b> Hugging Face Open ASR Leaderboard text normaliser. WER for single-speaker clips; MER for
 Mandarin–English (Mandarin per character, English per word). Multi-speaker recordings use MeetEval: cpWER (who said
 what), ORC-WER (words only, so systems without speaker labels compare fairly) and tcORC-WER for the long Miami
 conversations (words matched within 5 s).</li>
-<li><b>Open source.</b> Everything here (dataset preparation, provider adapters, scoring, speed test) is at
+<li><b>Open source.</b> Everything here (dataset preparation, provider adapters, scoring, speed test, and every provider's raw responses on the public sets) is at
 github.com/aircaps/conversational-stt-eval, built on AirCaps' public A5S Async v1 benchmark harness.</li>
 </ul>
 </div>
@@ -257,8 +260,9 @@ Speechmatics drops almost 3 in 10.</p>
 <tr><th>Set</th><th class="num">Gap</th><th class="num">95% interval</th></tr>
 <tr><td>DAI English (cpWER)</td><td class="num">8.9</td><td class="num">8.0 – 10.1</td></tr>
 <tr><td>Monsoon en-IN</td><td class="num">1.0</td><td class="num">0.8 – 1.2</td></tr>
-<tr><td>ASCEND (AirCaps sent <code>en</code>)</td><td class="num">4.9</td><td class="num">4.0 – 5.8</td></tr>
-<tr><td>CS-FLEURS fr-en</td><td class="num">5.1</td><td class="num">3.8 – 6.4</td></tr>
+<tr><td>EdAcc</td><td class="num">2.9</td><td class="num">2.7 – 3.1</td></tr>
+<tr><td>ASCEND (AirCaps sent <code>en</code>)</td><td class="num">5.5</td><td class="num">4.7 – 6.4</td></tr>
+<tr><td>CS-FLEURS fr-en</td><td class="num">5.2</td><td class="num">3.9 – 6.5</td></tr>
 <tr><td>CS-FLEURS es-en</td><td class="num">1.4</td><td class="num">0.7 – 2.1</td></tr>
 </table>
 <p class="muted">No interval includes zero.</p>

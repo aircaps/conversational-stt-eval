@@ -8,10 +8,11 @@ Built on AirCaps' open-source [A5S Async v1 benchmark](https://github.com/aircap
 
 - **Providers:** Speechmatics batch API (`bench/providers/speechmatics.py`) and NVIDIA Parakeet TDT 0.6B v3,
   self-hosted (`bench/providers/parakeet.py`, `eval/parakeet/`).
-- **Test sets:** Monsoon en-IN, ASCEND, Bangor Miami and CS-FLEURS (`eval/fetch.sh`, `eval/prepare/`).
+- **Test sets:** Monsoon en-IN, EdAcc, ASCEND, Bangor Miami and CS-FLEURS (`eval/fetch.sh`, `eval/prepare/`).
 - **Scoring:** WER, MER, filler recall/precision, ORC / tcORC-WER, cpWER, paired bootstrap (`eval/score/`).
 - **Speed:** time to a finished transcript, AirCaps vs Speechmatics (`eval/latency.py`).
 - **Report:** the PDF generator (`eval/report/`).
+- **Raw responses:** every provider response behind the public-set numbers, in `results/raw/` (see below).
 
 ## Results
 
@@ -22,13 +23,21 @@ Error rate in %, lower is better. All systems run on 9 December 2026 on the same
 | DAI English (48 recordings, 2 h) | Two people talking over each other | ORC-WER | **5.10** | 13.76 | 14.35 |
 | | ...and who said each word | cpWER | **5.10** | 14.01 | no speaker labels |
 | Monsoon en-IN (2,102 clips, 5.6 h) | Indian-accented English | WER | **3.68** | 4.69 | 4.31 |
-| ASCEND (1,315 clips, 0.9 h) | Mandarin ↔ English | MER | **11.05** | 16.73 | 86.67 (no Mandarin) |
+| EdAcc (9,289 clips, 16.9 h) | Conversational English, 24 accent groups | WER | **16.13** | 19.00 | 17.34 |
+| ASCEND (1,315 clips, 0.9 h) | Mandarin ↔ English | MER | **10.47** | 16.73 | 86.67 (no Mandarin) |
 | Bangor Miami (11 recordings, 5.6 h) | Spanish ↔ English, whole conversations | tcORC-WER | **25.83** | 32.25 | 37.81 |
-| CS-FLEURS fra-eng (307 clips, 0.8 h) | French ↔ English, read | WER | **13.93** | 19.02 | 17.92 |
+| CS-FLEURS fra-eng (307 clips, 0.8 h) | French ↔ English, read | WER | **13.88** | 19.02 | 17.92 |
 | CS-FLEURS spa-eng (320 clips, 1.1 h) | Spanish ↔ English, read | WER | **6.73** | 8.12 | 10.08 |
 
+Speaker labels: on the single-speaker clip sets (Monsoon, EdAcc, ASCEND, CS-FLEURS) AirCaps was sent
+`speaker_labels=false` (provider `aircaps_nolabels`), which returns one speaker wherever speech is heard. On the
+conversations (DAI, Miami) labels stay on. With labels on, AirCaps scores 3.68 (Monsoon), 18.50 (EdAcc), 11.05 (ASCEND),
+13.93 and 6.73 (CS-FLEURS fr, es). The difference is EdAcc and ASCEND: these clips are cut from conversations, and
+with labels on AirCaps also transcribes the other person's backchannels ("yeah", "hmm") as a second speaker, words the
+single-speaker references leave out. Speechmatics keeps its diarization setting on every set; Parakeet has none.
+
 Language settings on the code-switched sets:
-- **AirCaps** was sent the main language: `zh`, `es` or `fr`. Sent `en` instead, it scores 11.83, 25.92, 14.24 and 8.85.
+- **AirCaps** was sent the main language: `zh`, `es` or `fr`. Sent `en` instead, it scores 11.23, 25.92, 14.35 and 8.79.
 - **Speechmatics** got its bilingual pack where it has one (`cmn_en`; `es` with `domain: bilingual-en`), else `fr`.
 - **Parakeet v3** detects the language itself.
 
@@ -36,7 +45,7 @@ Language settings on the code-switched sets:
 
 | | Recall | Precision |
 |---|---|---|
-| AirCaps | 91.2 | 78.9 |
+| AirCaps | 91.2 | 78.6 |
 | Speechmatics | 71.3 | 89.4 |
 | Parakeet v3 | 92.8 | 71.0 |
 
@@ -46,9 +55,31 @@ Language settings on the code-switched sets:
 |---|---|
 | DAI (cpWER) | 8.0–10.1 |
 | Monsoon | 0.8–1.2 |
-| ASCEND (AirCaps sent `en`) | 4.0–5.8 |
-| CS-FLEURS fr | 3.8–6.4 |
+| EdAcc | 2.65–3.09 |
+| ASCEND (AirCaps sent `en`) | 4.7–6.4 |
+| CS-FLEURS fr | 3.9–6.5 |
 | CS-FLEURS es | 0.7–2.1 |
+
+**EdAcc by accent** (WER %, the 15 largest groups; `eval/score/edacc_accents.py` prints all 24). AirCaps is ahead
+of Parakeet v3 by 1.21 points (95% interval 1.03–1.38) and of Speechmatics by 2.87 (2.65–3.09).
+
+| Accent | Words | AirCaps | Speechmatics | Parakeet v3 |
+|---|---|---|---|---|
+| Nigerian English | 26,678 | **17.2** | 20.3 | 18.6 |
+| Mainstream US English | 18,029 | **16.0** | 18.2 | 17.1 |
+| Kenyan English | 15,569 | **15.8** | 19.4 | 17.4 |
+| Indian English | 12,190 | **10.7** | 13.0 | 11.5 |
+| Spanish | 11,642 | **19.1** | 22.3 | 20.5 |
+| Lithuanian | 10,049 | **12.4** | 15.1 | 12.8 |
+| Vietnamese | 8,808 | **25.2** | 28.9 | 27.3 |
+| Irish English | 8,307 | **12.5** | 14.5 | 12.9 |
+| Jamaican English | 7,044 | **20.5** | 23.9 | 22.0 |
+| Israeli | 5,190 | **11.6** | 14.2 | 12.7 |
+| Ghanain English | 4,364 | **12.1** | 13.8 | 13.2 |
+| Italian | 4,119 | **11.7** | 15.1 | 13.6 |
+| Chinese | 3,323 | **17.7** | 19.4 | 19.6 |
+| Southern British English | 2,787 | **17.3** | 21.3 | 19.2 |
+| Scottish English | 2,475 | **20.6** | 25.7 | 21.8 |
 
 **Speed:** one request at a time per provider, both run side by side from one machine. Time runs from sending the file
 to having the whole transcript. RTF = total processing time ÷ total audio duration. Per-request rows are in
@@ -93,6 +124,7 @@ uv run python eval/prepare/monsoon_texts.py
 uv run python eval/prepare/monsoon.py sources/monsoon sources/monsoon_texts.json
 uv run python eval/prepare/ascend.py          # also data/ascend_test_zh (language zh)
 uv run python eval/prepare/miami_csfleurs.py  # also *_en copies (language en)
+uv run python eval/prepare/edacc.py sources/edacc
 ```
 
 **3. Run** the hosted providers. Raw responses go to `results/raw/<provider>/<dataset>/`.
@@ -101,8 +133,10 @@ The AirCaps arms are the native-language sets plus the `_en` copies. AirCaps pro
 once and queues the rest, so `configs/local.yaml` may raise `concurrency`.
 
 ```bash
-uv run bench run --providers aircaps --datasets dai_en,monsoon_en_in,ascend_test,ascend_test_zh,miami,miami_en,csfleurs_fra,csfleurs_fra_en,csfleurs_spa,csfleurs_spa_en
-uv run bench run --providers speechmatics --datasets dai_en,monsoon_en_in,ascend_test,miami,csfleurs_fra,csfleurs_spa
+uv run bench run --providers aircaps --datasets dai_en,miami,miami_en
+uv run bench run --providers aircaps_nolabels --datasets monsoon_en_in,edacc,ascend_test,ascend_test_zh,csfleurs_fra,csfleurs_fra_en,csfleurs_spa,csfleurs_spa_en
+# optional, the labels-on figures quoted above: the same sets with --providers aircaps
+uv run bench run --providers speechmatics --datasets dai_en,monsoon_en_in,edacc,ascend_test,miami,csfleurs_fra,csfleurs_spa
 ```
 
 **4. Run Parakeet v3** on Modal:
@@ -117,6 +151,14 @@ modal volume get parakeet-eval /out_parakeet-tdt-0.6b-v3 parakeet_out
 uv run python eval/parakeet/import_parakeet.py parakeet_out/out_parakeet-tdt-0.6b-v3 parakeet_v3
 ```
 
+EdAcc was run with `eval/parakeet/parakeet_hf_modal.py`, which reads the audio straight from Hugging Face instead of
+the Modal volume (same ffmpeg conversion, same clip ids, same 40 s long-audio rule):
+
+```bash
+modal run eval/parakeet/parakeet_hf_modal.py --out parakeet_out/out_parakeet-tdt-0.6b-v3
+uv run python eval/parakeet/import_parakeet.py parakeet_out/out_parakeet-tdt-0.6b-v3 parakeet_v3
+```
+
 - **Long files:** files over 40 s use NVIDIA's long-audio setting, local attention [128,128], so each file is still
   transcribed whole.
 - **Short clips:** these are transcribed text-only. NeMo's word-timestamp code fails on empty outputs, and WER needs no times.
@@ -124,10 +166,12 @@ uv run python eval/parakeet/import_parakeet.py parakeet_out/out_parakeet-tdt-0.6
 **5. Score.**
 
 ```bash
-uv run python eval/score/wer.py monsoon_en_in aircaps,speechmatics,parakeet_v3
-uv run python eval/score/fillers.py monsoon_en_in aircaps
-uv run python eval/score/mer.py ascend_test aircaps,speechmatics,parakeet_v3
-uv run python eval/score/wer.py csfleurs_fra aircaps,speechmatics,parakeet_v3
+uv run python eval/score/wer.py monsoon_en_in aircaps_nolabels,speechmatics,parakeet_v3
+uv run python eval/score/fillers.py monsoon_en_in aircaps_nolabels
+uv run python eval/score/wer.py edacc aircaps_nolabels,speechmatics,parakeet_v3
+uv run python eval/score/edacc_accents.py aircaps_nolabels,speechmatics,parakeet_v3
+uv run python eval/score/mer.py ascend_test aircaps_nolabels,speechmatics,parakeet_v3
+uv run python eval/score/wer.py csfleurs_fra aircaps_nolabels,speechmatics,parakeet_v3
 METRIC=orc uv run python eval/score/orc.py dai_en aircaps,speechmatics,parakeet_v3
 uv run python eval/score/cp.py dai_en aircaps,speechmatics
 NORM_LANG=en EXCLUDE=sastre8 HYP_WORDLEVEL=1 uv run python eval/score/orc.py miami aircaps,speechmatics,parakeet_v3
@@ -156,16 +200,24 @@ python eval/latency_summary.py results/latency
   - **Recall:** the share of reference fillers the system wrote.
   - **Precision:** the share of the system's fillers that are in the reference.
 
+## Raw responses
+
+`results/raw/<provider>/<dataset>/<clip>.json.gz` holds each system's full response for every clip of the public sets
+(AirCaps, Speechmatics and Parakeet v3; AirCaps also for its `_en` and `ascend_test_zh` arms), with the request settings,
+timestamps and audio checksum. With these and the prepared references, every number above can be re-scored without
+API keys: skip steps 3 and 4.
+
 ## What is not here
 
 - **Audio and reference transcripts:** these stay with their publishers. `eval/fetch.sh` downloads them, under their
   own licences:
   - DAI-ASR: David AI data use agreement, evaluation only.
   - Monsoon en-IN: CC BY 4.0.
+  - EdAcc: CC BY-SA 4.0.
   - ASCEND: CC BY-SA 4.0.
   - Bangor Miami: TalkBank, GPL-3.
   - CS-FLEURS: CC BY-NC 4.0.
-- **Providers' raw responses:** these are not published. The scores, the scoring code and per-request speed rows are.
+- **DAI English raw responses:** DAI-ASR's agreement allows evaluation, not redistribution, so its outputs stay local.
 
 ## Licence
 
