@@ -1,0 +1,62 @@
+{
+ "speechmatics": {
+  "failed": 0,
+  "short": {
+   "n": 60,
+   "audio_s_mean": 10.5,
+   "p50": 2.81,
+   "p90": 4.33,
+   "max": 6.6,
+   "rtf_median": 0.303,
+   "rtf_total": 0.2879
+  },
+  "dai": {
+   "n": 12,
+   "audio_s_mean": 192.4,
+   "p50": 14.52,
+   "p90": 27.62,
+   "max": 47.44,
+   "rtf_median": 0.0987,
+   "rtf_total": 0.0889
+  },
+  "miami": {
+   "n": 6,
+   "audio_s_mean": 1842.9,
+   "p50": 85.58,
+   "p90": 109.89,
+   "max": 110.69,
+   "rtf_median": 0.0455,
+   "rtf_total": 0.0445
+  }
+ },
+ "aircaps": {
+  "failed": 0,
+  "short": {
+   "n": 60,
+   "audio_s_mean": 10.5,
+   "p50": 1.34,
+   "p90": 3.98,
+   "max": 6.14,
+   "rtf_median": 0.1546,
+   "rtf_total": 0.1809
+  },
+  "dai": {
+   "n": 12,
+   "audio_s_mean": 192.4,
+   "p50": 3.56,
+   "p90": 52.76,
+   "max": 139.02,
+   "rtf_median": 0.0299,
+   "rtf_total": 0.1081
+  },
+  "miami": {
+   "n": 6,
+   "audio_s_mean": 1842.9,
+   "p50": 35.93,
+   "p90": 51.71,
+   "max": 61.95,
+   "rtf_median": 0.0187,
+   "rtf_total": 0.0203
+  }
+ }
+}
