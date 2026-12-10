@@ -26,10 +26,10 @@ results/strict/hyp/*/internal.*
 results/strict/hyp/*/agentic.*
 results/strict/hyp/*/dai_en.*
 
-# This repo: downloaded sources, provider outputs and Parakeet outputs stay local
+# This repo: downloaded sources and intermediate files stay local. Raw responses (results/raw/) are published,
+# except for the sets above.
 sources/
 parakeet_out/
-results/raw/
 results/hyp/
 results/errors/
 results/strict/
