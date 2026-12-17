@@ -1,4 +1,4 @@
-"""AirCaps A5S Async v1, through the public API (https://docs.aircaps.com).
+"""AirCaps A5S Async v1, through the public API (https://aircaps.ai/docs).
 
 One request (POST /v1/transcribe): the audio is the request body, the options are query parameters, and the
 answer is the finished transcript. A file not finished within 120 s is answered with 202; GET

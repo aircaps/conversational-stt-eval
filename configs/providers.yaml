@@ -1,7 +1,7 @@
 providers:
   aircaps:
     label: AirCaps A5S Async v1
-    docs: https://docs.aircaps.com
+    docs: https://aircaps.ai/docs
     model: a5s-async-v1
     api_key_env: AIRCAPS_API_KEY
     params: {}                      # speaker labels are on by default; nothing else to set
@@ -10,7 +10,7 @@ providers:
 
   aircaps_nolabels:
     label: AirCaps A5S Async v1, speaker labels off (single-speaker sets)
-    docs: https://docs.aircaps.com
+    docs: https://aircaps.ai/docs
     model: a5s-async-v1
     api_key_env: AIRCAPS_API_KEY
     params:
